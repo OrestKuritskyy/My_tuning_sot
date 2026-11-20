@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# .NET
+**/bin/
+**/obj/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Node.js
+**/node_modules/
+
+# Next.js
+**/.next/
+**/out/
+
+# Logs
+*.log
+
+# Test and build artifacts
+coverage/
