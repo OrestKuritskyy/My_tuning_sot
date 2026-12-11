@@ -35,4 +35,13 @@ public sealed class OrderRepository(TuningDbContext db)
             .ThenBy(s => s.Id)
             .ToListAsync();
     }
+    public async Task<Order?> GetActiveByCarIdAsync(int carId)
+    {
+        return await db.Orders
+            .AsNoTracking()
+            .Where(o => o.CarId == carId &&
+                OrderStatuses.Current.Contains(o.Status))
+            .OrderByDescending(o => o.CreatedAt)
+            .FirstOrDefaultAsync();
+    }
 }
