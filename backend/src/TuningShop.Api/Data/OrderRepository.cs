@@ -15,6 +15,14 @@ public sealed class OrderRepository(TuningDbContext db)
     } 
     public async Task<int> SaveChangesAsync()
     {
-      return await db.SaveChangesAsync(); 
-  }
+        return await db.SaveChangesAsync(); 
+    }
+    public async Task<List<Order>> GetByStatusAsync(OrderStatus status)
+    {
+        return await db.Orders
+            .AsNoTracking()
+            .Where(o => o.Status == status)
+            .OrderByDescending(o => o.CreatedAt)
+            .ToListAsync();
+    }
 }
