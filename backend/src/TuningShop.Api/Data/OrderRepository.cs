@@ -12,5 +12,9 @@ public sealed class OrderRepository(TuningDbContext db)
             .Include(o => o.StatusChanges)
             .AsSplitQuery()
             .FirstOrDefaultAsync(o => o.Id == orderId);
-    }
+    } 
+    public async Task<int> SaveChangesAsync()
+    {
+      return await db.SaveChangesAsync(); 
+  }
 }
