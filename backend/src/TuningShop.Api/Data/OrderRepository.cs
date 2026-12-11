@@ -25,4 +25,14 @@ public sealed class OrderRepository(TuningDbContext db)
             .OrderByDescending(o => o.CreatedAt)
             .ToListAsync();
     }
+    public async Task<List<StatusChange>> GetStatusHistoryAsync(int orderId)
+    {
+        return await db.StatusChanges
+            .AsNoTracking()
+            .Include(s => s.Employee)
+            .Where(s => s.OrderId == orderId)
+            .OrderBy(s => s.ChangedAt)
+            .ThenBy(s => s.Id)
+            .ToListAsync();
+    }
 }
