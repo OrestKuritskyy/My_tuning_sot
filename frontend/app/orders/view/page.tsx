@@ -126,7 +126,7 @@ function WorkRow({ work, order, masters, canManage, apply }: {
             className="mt-2 grid gap-2 sm:grid-cols-[1fr_6rem_10rem_auto] sm:items-end"
             onSubmit={(e) => {
               e.preventDefault();
-              part.run(async () => {
+              void part.run(async () => {
                 await apply(
                   () => api.post(`/api/works/${work.id}/parts`, {
                     name: part.values.name,

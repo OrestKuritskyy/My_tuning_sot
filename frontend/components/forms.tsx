@@ -53,7 +53,7 @@ export function ClientForm({
   const form = useForm(initial);
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    form.run(() => onSubmit(form.values));
+    void form.run(() => onSubmit(form.values));
   };
   return (
     <form onSubmit={submit}>
@@ -84,7 +84,7 @@ export function CarForm({
   const form = useForm(initial);
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    form.run(() => onSubmit(form.values));
+    void form.run(() => onSubmit(form.values));
   };
   return (
     <form onSubmit={submit}>
