@@ -1,0 +1,131 @@
+@startuml
+
+title Tuning-shop - Frontend Component Diagram
+
+top to bottom direction
+
+skinparam componentStyle uml2
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam defaultFontName Arial
+
+actor "User" as User
+
+package "Tuning-shop Frontend (Next.js / React)" {
+
+    package "Application Layout" #E8F1FC {
+        component "Root Layout\nlayout.tsx" as Layout
+        component "AppShell\nAppShell.tsx" as Shell
+    }
+
+    package "Pages (App Router)" #E8F1FC {
+        component "Home / Login" as Login
+        component "Orders\nList / New / View / Completed" as Orders
+        component "Clients\nList / View" as Clients
+        component "Cars\nView" as Cars
+        component "Master" as Master
+        component "Tracking" as Tracking
+    }
+
+    package "React Components" #F0E8FC {
+        component "Authentication\nauth.tsx" as Auth
+        component "OrdersTable\nOrdersTable.tsx" as Table
+        component "StatusActions\nStatusActions.tsx" as Status
+        component "Forms\nforms.tsx" as Forms
+        component "WorkFields\nWorkFields.tsx" as Work
+        component "UI Components\nui.tsx" as UI
+    }
+
+    package "React Hooks" #FFF3D9 {
+        component "useLoad\nuseLoad.ts" as Load
+        component "useMasters\nuseMasters.ts" as Masters
+    }
+
+    package "Shared Libraries" #E5F5E8 {
+        component "API Client\napi.ts" as API
+        component "Formatting\nformat.ts" as Format
+        component "Type Definitions\ntypes.ts" as Types
+    }
+}
+
+cloud "External Backend API" as Backend
+
+User --> Layout
+
+Layout ..> Shell
+Layout ..> Auth
+
+Shell ..> Auth
+Shell ..> UI
+Shell ..> Format
+
+Login ..> Auth
+Login ..> UI
+
+Orders ..> Auth
+Orders ..> Table
+Orders ..> Status
+Orders ..> Forms
+Orders ..> Work
+Orders ..> UI
+Orders ..> Load
+Orders ..> Masters
+Orders ..> API
+Orders ..> Format
+
+Clients ..> Auth
+Clients ..> Forms
+Clients ..> Table
+Clients ..> UI
+Clients ..> Load
+Clients ..> API
+
+Cars ..> Auth
+Cars ..> Forms
+Cars ..> Table
+Cars ..> UI
+Cars ..> Load
+Cars ..> API
+
+Master ..> UI
+Master ..> Load
+Master ..> API
+Master ..> Format
+
+Tracking ..> UI
+Tracking ..> API
+Tracking ..> Format
+
+Auth ..> API
+Table ..> UI
+Table ..> Format
+
+Status ..> UI
+Status ..> API
+
+Forms ..> UI
+Forms ..> API
+
+Work ..> UI
+Work ..> Format
+
+UI ..> API
+UI ..> Format
+
+Masters ..> Load
+Masters ..> API
+
+API ..> Types : type import
+Format ..> Types : type import
+
+API --> Backend : HTTP / JSON
+
+legend bottom
+    Dashed arrow: component dependency
+    Solid arrow: interaction
+    Page dependencies are grouped by feature
+endlegend
+
+@enduml

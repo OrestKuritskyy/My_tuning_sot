@@ -19,7 +19,7 @@ export function useLoad<T>(load: (() => Promise<T>) | null) {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- завантаження даних під час відкриття сторінки
-    reload();
+    void reload();
   }, [reload]);
 
   return { data, setData, error, reload };
