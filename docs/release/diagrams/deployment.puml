@@ -1,0 +1,33 @@
+@startuml
+title Tuning-shop — Deployment Diagram
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontSize 14
+
+top to bottom direction
+
+node "MacBook Pro\nmacOS" <<device>> {
+
+    node "Web Browser" <<executionEnvironment>> as browser
+
+    node "Node.js 24.21.0\nStatic server (serve)" <<executionEnvironment>> as server #E8F5E9 {
+        artifact "Frontend package\nHTML / CSS / JavaScript" as frontend
+    }
+
+    node "ASP.NET Core Backend\nNot verified" <<executionEnvironment>> as backend
+
+    database "Application Database\nNot verified" as db
+}
+
+browser --> server : HTTP\nlocalhost:3011
+browser ..> backend : /api/ via required\nsame-origin proxy
+backend ..> db : Data access
+
+legend bottom
+    Solid line: verified deployment connection
+    Dashed line: required, not verified
+    Green node: tested frontend environment
+endlegend
+
+@enduml

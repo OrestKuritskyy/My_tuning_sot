@@ -1,0 +1,11 @@
+/                      200
+/login/                200
+/orders/               200
+/orders/new/           200
+/orders/view/          200
+/orders/completed/     200
+/clients/              200
+/clients/view/         200
+/cars/view/            200
+/master/               200
+/track/                200
